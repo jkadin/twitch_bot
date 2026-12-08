@@ -121,7 +121,7 @@ class Bot(commands.Bot):
                             await self.send(message.channel, f'{message.author.name} got the new high score of {self.top_score}!')
                     if streamlabs_failure:
                         pass
-                        #await self.send(message.channel, f'RIP Streamlabs: Some of {message.author.name}\'s arcade scores weren\'t displayed, but you can always check the arcade history to see how you did!')
+                        await self.send(message.channel, f'Some of {message.author.name}\'s arcade scores weren\'t displayed due to a streamlabs error, but you can always check the arcade history to see how you did!')
             if self.poll is not None and not message.content.startswith('!'):
                 for i, option in enumerate(self.poll['options'].keys()):
                     if message.content.lower() == option.lower() or message.content == str(i + 1):
@@ -219,6 +219,7 @@ class Bot(commands.Bot):
                                       "special_text_color": preferences.ConfigSetting.scoreboard_header_color,
         }
         response = streamlabs.post(SL_API_URL + '/alerts', data=params)
+        await self.send(ctx, f"{ctx.author.name} got a high score!")
 
 
     @commands.command(name='save')
