@@ -220,6 +220,27 @@ class Bot(commands.Bot):
         }
         response = streamlabs.post(SL_API_URL + '/alerts', data=params)
 
+    @commands.command(name='alert_test_silent')
+    async def alert_test_silent(self, ctx):
+        if not ctx.author.name in POLL_MODS:
+            await self.send(ctx, f"Sorry, {ctx.author.name} isn't allowed to test alerts.")
+            return
+        extra = {
+                                'client_id': SL_CLIENT_ID,
+                                'client_secret': SL_CLIENT_SECRET,
+                }
+        streamlabs = OAuth2Session(SL_CLIENT_ID, token=json.loads(preferences.ConfigSetting.streamlabs_access_token), auto_refresh_kwargs=extra, auto_refresh_url=SL_API_URL + '/token', token_updater=self.token_saver)
+        params = {
+                                      "type":"donation",
+                                      "image_href": "https://uploads.twitchalerts.com/000/000/121/467/pitrcade_multiball.gif",
+                                      "sound_href": "http://",
+                                      "message": "*Kara Arcade* Multiball Testing",
+                                      "user_message": "&nbsp;",
+                                      "duration": 5000,
+                                      "special_text_color": preferences.ConfigSetting.scoreboard_header_color,
+        }
+        response = streamlabs.post(SL_API_URL + '/alerts', data=params)
+
 
     @commands.command(name='save')
     async def save_poll(self, ctx):
