@@ -234,7 +234,7 @@ class Bot(commands.Bot):
         params = {
                                       "type":"donation",
                                       "image_href": "https://uploads.twitchalerts.com/000/000/121/467/pitrcade_multiball.gif",
-                                      "sound_href": "http://",
+                                      "sound_href": "https://github.com/anars/blank-audio/raw/refs/heads/master/250-milliseconds-of-silence.mp3",
                                       "message": "*Kara Arcade* Multiball Testing",
                                       "user_message": "&nbsp;",
                                       "duration": 5000,
